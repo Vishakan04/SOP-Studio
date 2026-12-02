@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Design language: a clean, light, "proper SaaS dashboard" look (soft neutral background, pure
+   white elevated cards, one confident accent color, generous rounded corners, quiet shadows) --
+   rather than the flatter dark-IDE look this app started with. Every component already reads
+   these as CSS custom properties (bg-surface-1, text-text-mid, border-surface-border, ...), so
+   retuning the palette here recolors the whole app consistently in one place. */
+@theme {
+  --color-accent: #4f8f2f;
+  --color-accent-hover: #3f7324;
+  --color-accent-soft: #eaf3e0;
+  --color-danger: #e5484d;
+  --color-success: #2f9e5c;
+  --color-highlight: #f79646;
+
+  --color-surface-0: #f2f4f1;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #f6f7f5;
+  --color-surface-border: #e6e9e3;
+
+  --color-text-hi: #15180f;
+  --color-text-mid: #6b7268;
+  --color-text-dim: #9aa096;
+
+  --shadow-card: 0 1px 2px rgba(21, 24, 15, 0.04), 0 8px 24px -12px rgba(21, 24, 15, 0.12);
+  --shadow-pop: 0 4px 10px rgba(21, 24, 15, 0.06), 0 16px 40px -16px rgba(21, 24, 15, 0.22);
+
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', Consolas, monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-surface-0);
+  color: var(--color-text-hi);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Day/night mode: overriding the same custom properties a level up means every `bg-surface-1`,
+   `text-text-mid`, etc. utility repaints automatically -- no dark:/light: variant plumbing
+   needed anywhere else in the app. Dark keeps the same accent and card/shadow language so
+   switching themes never feels like a different, less-finished app. */
+:root[data-theme='dark'] {
+  --color-accent: #6fbf4a;
+  --color-accent-hover: #5aa83a;
+  --color-accent-soft: #223020;
+  --color-surface-0: #14160f;
+  --color-surface-1: #1b1e16;
+  --color-surface-2: #22261b;
+  --color-surface-border: #2d3225;
+  --color-text-hi: #f3f5f0;
+  --color-text-mid: #a9afa1;
+  --color-text-dim: #6e7566;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 6px 16px rgba(0, 0, 0, 0.35), 0 20px 48px -18px rgba(0, 0, 0, 0.7);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-surface-border); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-dim); }
+
+/* The one shared "elevated panel" look -- sidebar, main canvas frame, toolbar pill, settings
+   panel, title page -- all pure white (or dark-surface) rounded cards with a soft shadow instead
+   of a flat bordered box, so the whole shell reads as one polished, cohesive product rather than
+   a grid of plain panels. */
+.app-card {
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-surface-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Same rounded/elevated treatment as .app-card, for panels that keep their own background (the
+   canvas "theater" behind a screenshot stays near-black in both themes -- images read best on a
+   true neutral backdrop regardless of app theme). */
+.app-stage {
+  border: 1px solid var(--color-surface-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* draggable window chrome region (custom titlebar) */
+.titlebar-drag { -webkit-app-region: drag; }
+.titlebar-no-drag { -webkit-app-region: no-drag; }
+
+.zoom-slider {
+  width: 18px;
+  height: 132px;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.15s ease-out; }

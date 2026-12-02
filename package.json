@@ -1,0 +1,104 @@
+{
+  "name": "sop-studio-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SOP Studio -- capture, annotate, and document technical procedures.",
+  "author": "SOP Studio",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev:vite": "vite",
+    "dev:electron": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "dev": "concurrently -k \"npm:dev:vite\" \"npm:dev:electron\"",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "active-win": "^9.0.0",
+    "docx": "^9.7.1",
+    "electron-store": "^11.0.2",
+    "electron-updater": "^6.8.9",
+    "fabric": "^7.4.0",
+    "openai": "^6.48.0",
+    "pdfkit": "^0.19.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "sharp": "^0.35.3",
+    "tesseract.js": "^7.0.0",
+    "uiohook-napi": "^1.5.5",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "autoprefixer": "^10.5.4",
+    "concurrently": "^10.0.3",
+    "cross-env": "^10.1.0",
+    "electron": "^43.7.7",
+    "electron-builder": "^26.15.3",
+    "oxlint": "^1.71.0",
+    "png-to-ico": "^3.0.2",
+    "postcss": "^8.5.19",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.1.1",
+    "wait-on": "^9.0.10"
+  },
+  "overrides": {
+    "tar": "^7.5.22"
+  },
+  "build": {
+    "appId": "com.sopstudio.app",
+    "productName": "SOP Studio",
+    "npmRebuild": false,
+    "directories": {
+      "output": "release"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Vishakan04",
+      "repo": "SOP-Studio",
+      "releaseType": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "!electron/tessdata/**/*",
+      "src/lib/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/tesseract.js/**",
+      "**/node_modules/tesseract.js-core/**"
+    ],
+    "extraResources": [
+      {
+        "from": "electron/tessdata",
+        "to": "tessdata"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SOP Studio",
+      "include": "build/installer.nsh"
+    }
+  }
+}
